@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en" dir="ltr">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>KISSANMART</title>
+  <style media="screen">
+    .footer{
+      position: fixed;
+    }
+  </style>
+</head>
+
+<body style="background-color:#f7f7f7;">
+  {%if request.user.is_authenticated%}
+    {% include "ecom/customer_navbar.html" %}
+  {%else%}
+    {% include "ecom/navbar.html" %}
+  {%endif%}
+  <br><br><br>
+<h3 style="text-align:center;">"KISSANMART is your go-to online destination for all things fashion! We're passionate about helping you express your unique style through trendy and affordable clothing. Our mission is to provide a seamless shopping experience, exceptional customer service, and a wide selection of high-quality products.
+
+  At KISSSANMART, we believe that fashion is more than just clothing—it's a form of self-expression. That's why we curate a diverse range of styles, from casual and comfortable everyday wear to elegant and sophisticated outfits for special occasions. Whether you're looking for the perfect dress for a night out, stylish activewear for your workout sessions, or chic accessories to complete your look, we've got you covered.
+  
+  What sets us apart is our dedication to customer satisfaction. We strive to make your shopping experience enjoyable and hassle-free, with fast shipping, easy returns, and responsive customer support. Our team is always on the lookout for the latest trends and fashion-forward pieces to keep your wardrobe fresh and exciting.
+  
+  Join the KISSANMART community today and discover the joy of effortless style and confidence in every outfit!" </h3>
+<br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+  {% include "ecom/footer.html" %}
+</body>
+<!--
+-->
+
+</html>

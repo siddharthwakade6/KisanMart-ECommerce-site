@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+{% load widget_tweaks %}
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="utf-8">
+    <title>KISSANMART</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style media="screen">
+      body {
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh; /* Make sure the body takes up at least the full viewport height */
+        margin: 0;
+        padding: 0;
+    }
+
+.box {
+    width: 100%;
+    padding: 40px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    background: #3E454C;
+    text-align: center;
+    transition: 0.25s;
+    margin-top: 100px;
+    border-radius: 50px;
+}
+
+.box input[type="text"],
+.box input[type="password"] {
+    border: 0;
+    background: none;
+    display: block;
+    margin: 20px auto;
+    text-align: center;
+    border: 2px solid #ffffff;
+    padding: 10px 10px;
+    width: 250px;
+    outline: none;
+    color: white;
+    border-radius: 24px;
+    transition: 0.25s
+}
+
+.box h1 {
+    color: white;
+    /* text-transform: uppercase; */
+    font-weight: 500
+}
+
+.box input[type="text"]:focus,
+.box input[type="password"]:focus {
+    width: 300px;
+    border-color: #d3d3d3
+}
+
+.box input[type="submit"] {
+    border: 0;
+    background: none;
+    display: block;
+    margin: 20px auto;
+    text-align: center;
+    border: 2px solid #2ecc71;
+    padding: 14px 40px;
+    outline: none;
+    color: white;
+    border-radius: 24px;
+    transition: 0.25s;
+    cursor: pointer
+}
+
+.box input[type="submit"]:hover {
+    background: #2ecc71
+}
+
+.forgot {
+    text-decoration: underline
+}
+
+ul.social-network {
+    list-style: none;
+    display: inline;
+    margin-left: 0 !important;
+    padding: 0
+}
+
+ul.social-network li {
+    display: inline;
+    margin: 0 5px
+}
+
+.social-network a.icoFacebook:hover {
+    background-color: #3B5998
+}
+
+.social-network a.icoTwitter:hover {
+    background-color: #33ccff
+}
+
+.social-network a.icoGoogle:hover {
+    background-color: #BD3518
+}
+
+.social-network a.icoFacebook:hover i,
+.social-network a.icoTwitter:hover i,
+.social-network a.icoGoogle:hover i {
+    color: #fff
+}
+
+a.socialIcon:hover,
+.socialHoverClass {
+    color: #44BCDD
+}
+
+.social-circle li a {
+    display: inline-block;
+    position: relative;
+    margin: 0 auto 0 auto;
+    border-radius: 50%;
+    text-align: center;
+    width: 50px;
+    height: 50px;
+    font-size: 20px
+}
+
+.social-circle li i {
+    margin: 0;
+    line-height: 50px;
+    text-align: center
+}
+
+.social-circle li a:hover i,
+.triggeredHover {
+    transform: rotate(360deg);
+    transition: all 0.2s
+}
+
+.social-circle i {
+    color: #fff;
+    transition: all 0.8s;
+    transition: all 0.8s
+}
+.content {
+  flex: 1; /* Allow the main content to grow and push the footer down */
+}
+
+.footer {
+  background-color: #333;
+  color: #fff;
+  padding: 20px;
+}
+    </style>
+  </head>
+  <body>
+    {% include "ecom/navbar.html" %}
+    <div class="container">
+      <div class="row">
+          <div class="col-md-6">
+              <div class="card">
+                  <form class="box" method="post" enctype="multipart/form-data">
+                      {% csrf_token %}
+                      <h1>Customer Sign Up</h1>
+                      {% render_field userForm.first_name class="form-control" placeholder="First Name" %}
+                      {% render_field userForm.last_name class="form-control" placeholder="Last Name" %}
+                      {% render_field userForm.username class="form-control" placeholder="Username" %}
+                      {% render_field userForm.password class="form-control" placeholder="Password" %}
+                      {% render_field customerForm.address class="form-control" placeholder="Email Address" %}
+                      {% render_field customerForm.mobile class="form-control" placeholder="Contact" %}
+                      {% render_field customerForm.profile_pic class="form-control" placeholder="Profile pic" %}
+  
+                      <input type="submit" name="" value="Create">
+  
+                      <!-- Validation error messages -->
+                      <div class="text-danger" id="firstNameError"></div>
+                      <div class="text-danger" id="lastNameError"></div>
+                      <div class="text-danger" id="usernameError"></div>
+                      <div class="text-danger" id="passwordError"></div>
+                      <div class="text-danger" id="addressError"></div>
+                      <div class="text-danger" id="mobileError"></div>
+                      <div class="text-danger" id="profilePicError"></div>
+                  </form>
+              </div>
+          </div>
+      </div>
+  </div>
+  
+  
+    <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <script>
+      document.querySelector('.box').addEventListener('submit', function(event) {
+          event.preventDefault();
+          validateSignupForm(event);
+      });
+  
+      function validateSignupForm(event) {
+          event.preventDefault();
+  
+          const firstName = document.querySelector('#id_first_name').value;
+          const lastName = document.querySelector('#id_last_name').value;
+          const username = document.querySelector('#id_username').value;
+          const password = document.querySelector('#id_password').value;
+          const address = document.querySelector('#id_address').value;
+          const mobile = document.querySelector('#id_mobile').value;
+          const profilePic = document.querySelector('#id_profile_pic').value;
+  
+          const firstNameError = document.querySelector('#firstNameError');
+          const lastNameError = document.querySelector('#lastNameError');
+          const usernameError = document.querySelector('#usernameError');
+          const passwordError = document.querySelector('#passwordError');
+          const addressError = document.querySelector('#addressError');
+          const mobileError = document.querySelector('#mobileError');
+          const profilePicError = document.querySelector('#profilePicError');
+  
+          firstNameError.textContent = '';
+          lastNameError.textContent = '';
+          usernameError.textContent = '';
+          passwordError.textContent = '';
+          addressError.textContent = '';
+          mobileError.textContent = '';
+          profilePicError.textContent = '';
+  
+          // Validation rules
+          if (!/^[a-zA-Z]*$/.test(firstName)) {
+              firstNameError.textContent = 'First name should contain only alphabets.';
+              return false;
+          }
+  
+          if (!/^[a-zA-Z]*$/.test(lastName)) {
+              lastNameError.textContent = 'Last name should contain only alphabets.';
+              return false;
+          }
+  
+          if (!/^[a-zA-Z][a-z0-9]*$/.test(username)) {
+              usernameError.textContent = 'Username should start with a letter and only contain lowercase letters and numbers.';
+              return false;
+          }
+  
+          if (!/^.{10,}$/.test(password) || !/[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]+/.test(password) || !/\d+/.test(password)) {
+              passwordError.textContent = 'Password should be at least 10 characters long, containing at least one special character and one number.';
+              return false;
+          }
+  
+          if (!/^[\w.%+-]+@[\w.-]+\.[a-zA-Z]{2,}$/.test(address)) {
+              addressError.textContent = 'Please enter a valid email address.';
+              return false;
+          }
+  
+          if (!/^[6-9]\d{9}$/.test(mobile)) {
+            mobileError.textContent = 'Phone number should start with 6, 7, 8, or 9 and be 10 digits long.';
+            return false;
+          }
+  
+          // Proceed with form submission if all validations pass
+          document.querySelector('.box').submit();
+      }
+  </script>
+
+
+  </body>
+ 
+</html>
